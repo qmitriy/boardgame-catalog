@@ -230,9 +230,6 @@ function showGames(gamesList, count) {
 // ПРАКТИКУМ 10. VUE 3
 // =========================================
 
-// ПР15. Тимчасове порівняння лише на локальному статичному сервері.
-const localTitleDemo = location.origin === 'http://127.0.0.1:5500';
-
 // Компонент окремої картки настільної гри
 const GameCard = {
     props: {
@@ -281,7 +278,7 @@ const GameCard = {
                 Гра дня
             </p>
 
-            ${localTitleDemo ? '<h3 v-html="title"></h3>' : '<h3>{{ title }}</h3>'}
+            <h3>{{ title }}</h3>
 
             <img
                 v-if="image"
@@ -607,8 +604,8 @@ addGameForm.addEventListener('submit', async event => {
     formError.textContent = '';
 
     // Практикум 15. Перевірка назви гри
-    // У локальному досліді пропускаємо розмітку до GameCard.
-    if (title.length > 100 || (!localTitleDemo && /[<>]/.test(title))) {
+    // Не дозволяємо HTML-розмітку в назві
+    if (title.length > 100 || /[<>]/.test(title)) {
         formError.textContent =
             'Назва гри не повинна містити HTML-теги або бути довшою за 100 символів.';
         return;
